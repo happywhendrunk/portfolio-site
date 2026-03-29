@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Ndot Font Setup
+  Place Ndot57.woff2 (or Ndot55.woff2) in /public/fonts/
+  The font is used by Nike for the dot-matrix aesthetic.
+  Fallback: system monospace.
+*/
+@font-face {
+  font-family: 'Ndot';
+  src: url('/fonts/Ndot57.woff2') format('woff2'),
+       url('/fonts/Ndot55.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: clamp(14px, 1.4vw, 17px);
+}
+
+body {
+  @apply bg-ink text-paper antialiased;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+}
+
+::selection {
+  @apply bg-paper text-ink;
+}
+
+/* Fluid typography */
+h1 {
+  font-size: clamp(2.8rem, 10vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  line-height: 1;
+}
+
+/* Blog prose styles — reader mode */
+.prose-content {
+  @apply text-paper;
+  line-height: 1.75;
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+}
+
+.prose-content p {
+  margin-bottom: 1.25rem;
+}
+
+.prose-content h2 {
+  font-family: 'Ndot', ui-monospace, monospace;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ffffff;
+}
+
+.prose-content code {
+  @apply bg-paper text-ink;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+}
+
+.prose-content pre {
+  @apply border border-paper;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.prose-content pre code {
+  @apply bg-transparent text-paper;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose-content ul {
+  list-style: none;
+  margin-bottom: 1.25rem;
+}
+
+.prose-content ul li::before {
+  content: '— ';
+  opacity: 0.5;
+}
+
+.prose-content blockquote {
+  border-left: 2px solid #ffffff;
+  padding-left: 1.25rem;
+  opacity: 0.7;
+  margin: 1.5rem 0;
+  font-style: normal;
+}
+
+.prose-content strong {
+  font-weight: 700;
+}
+
+.prose-content a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-content a:hover {
+  @apply bg-paper text-ink;
+}
